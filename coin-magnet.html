@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CoinLab · Coin Magnet</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#FE2C55;--cy:#12c7d6;--bg:#f4f6fb;--card:#ffffff;--line:#e6e9f2;--ink:#17161d;--mute:#7b8198;--gold:#ffc21e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center}
+.phone{position:relative;width:min(100vw,440px);height:100dvh;max-height:980px;background:radial-gradient(500px 360px at 50% -6%,#fff,transparent 60%),var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.coin{width:1em;height:1em;vertical-align:-.15em;display:inline-block;filter:drop-shadow(0 2px 3px #e0a90033)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 4px;flex:none}
+.menu{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px;visibility:hidden}
+.menu.on{visibility:visible}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em}.brand b{color:var(--red)}
+.ghost{width:72px}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+.head{display:flex;flex-direction:column;align-items:center;padding:8px 16px 10px;flex:none}
+.uwrap{display:flex;align-items:center;gap:1px;font-size:17px;font-weight:700}
+.uwrap .at{color:var(--mute)}
+#uname{background:none;border:0;color:var(--ink);font:inherit;width:90px;padding:2px 4px;border-radius:6px}
+#uname:focus{outline:0;background:#00000008}
+.bal{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:38px;font-weight:800;color:#e49b00;font-variant-numeric:tabular-nums}
+.bal .coin{font-size:34px}
+.bal.up{animation:pulse .4s}
+@keyframes pulse{40%{transform:scale(1.12)}}
+.step{font-size:13px;color:var(--mute);font-weight:700;background:#fff;border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+.game{padding:6px 16px 24px}
+.h{text-align:center;margin:4px 0}
+.h h2{font-size:22px;margin:0}
+.h p{color:var(--mute);font-size:14px;margin:4px auto 0;max-width:300px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px #fe2c5588;transition:transform .1s,opacity .2s,filter .15s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#ffcf33,#f3a200);color:#4a2d00;box-shadow:0 8px 20px -8px #f3a20088}
+.btn.ghost2{background:#eceef5;color:var(--ink);box-shadow:none}
+.msg{min-height:24px;text-align:center;font-weight:800;color:#e49b00;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px #30324a44}
+.sheet{position:absolute;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding:26px 20px;animation:fade .3s}
+.sheet.on{display:flex}
+@keyframes fade{from{opacity:0}}
+.sheet h3{font-size:22px;margin:6px 0 4px;text-align:center}
+.sheet .sub{color:var(--mute);text-align:center;margin:0 0 20px;font-size:14px}
+.qlist{list-style:none;margin:0 auto;padding:0;max-width:320px;width:100%}
+.qlist li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;color:var(--mute);background:#fff;opacity:.55;transition:opacity .3s,border-color .3s,color .3s}
+.qlist li .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px}
+.qlist li.on{opacity:1;color:var(--ink)}
+.qlist li.ok{opacity:1;color:var(--ink);border-color:var(--gold)}
+.qlist li.ok .dot{background:var(--gold);border-color:var(--gold);color:#4a2d00}
+.qlist li.run .dot{border-top-color:var(--gold);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lock{margin:auto;text-align:center;display:none}
+.lock.on{display:block}
+.ring{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;border:6px solid #e6e9f2;border-top-color:var(--gold);border-right-color:var(--red);animation:spin 1s linear infinite}
+.lock h3{font-size:26px}.lock .pos{color:#e49b00;font-weight:800;font-size:15px;margin-top:6px}
+#delivered .dwrap{margin:auto;text-align:center;width:100%;max-width:340px}
+.dcheck{font-size:64px;line-height:1;margin-bottom:4px;animation:pop2 .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop2{from{transform:scale(.5);opacity:0}}
+#delivered h3{font-size:26px;margin:6px 0 4px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:16px 0 14px;box-shadow:0 10px 30px -18px #30324a44}
+.dacc{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:17px}
+.dacc .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--red),#ffab00);display:grid;place-items:center}
+.dacc .av .coin{font-size:20px}
+.damt{display:flex;align-items:center;justify-content:center;gap:8px;font-size:40px;font-weight:800;color:#e49b00;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.damt .coin{font-size:34px}
+.dadd{color:#12a36f;font-weight:800;font-size:14px}
+.dnote{color:#e49b00;font-size:13px;font-weight:700}
+#prank{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;background:radial-gradient(520px 420px at 50% 32%,#fff2c2,#ffe9a8 55%,#ffd23f);animation:fade .25s}
+#prank.on{display:flex;animation:fade .25s, qk .5s 3}
+@keyframes qk{25%{transform:translateX(-7px) rotate(-1deg)}75%{transform:translateX(7px) rotate(1deg)}}
+#prank .em{font-size:88px;line-height:1;animation:shake .5s infinite}
+@keyframes shake{25%{transform:rotate(-9deg) scale(1.06)}75%{transform:rotate(9deg) scale(1.06)}}
+#prank h2{font-size:34px;margin:12px 0 6px;color:#17161d}
+#prank .st{font-weight:700;font-size:16px;color:#5b4a00;margin:0 0 14px;max-width:340px}
+#prank .badge{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:800;background:#fff;border:2px solid #ffb300;color:#b36b00;padding:8px 18px;border-radius:999px;margin-bottom:24px}
+#prank .row{display:flex;gap:10px;width:100%;max-width:330px}
+#prank .row .btn{flex:1;min-height:50px;font-size:15px}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.magwrap{position:relative;height:300px;margin:12px 0;overflow:hidden;border-radius:20px;background:linear-gradient(#fff,#f0f2fa);border:1px solid var(--line)}
+#magcv{position:absolute;inset:0;width:100%;height:100%}
+.magnet{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:84px;height:84px;cursor:grab;user-select:none;touch-action:none;z-index:2}
+.tray{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(#ffd23f,#e49b00)}
+.rounds{display:flex;gap:8px;margin:0 0 10px}
+.rounds div{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.rounds div.on{background:var(--gold)}
+
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="bar"><a class="menu" id="menu" href="./index.html">← Menu</a><div class="brand">Coin<b>Lab</b></div><div class="ghost"></div></div>
+  <div class="scroll">
+    <div class="head">
+      <div class="uwrap"><span class="at">@</span><input id="uname" value="goodboy" maxlength="20" spellcheck="false" aria-label="Your @username"></div>
+      <div class="bal" id="bal"><svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg><span id="baln">0</span></div>
+      <div class="step" id="step">Step 1 of 3</div>
+    </div>
+    <div class="game">
+<div class="h"><h2>Coin Magnet</h2><p>Hold the magnet — coins fly straight into the tray. 3 rounds.</p></div>
+<div class="rounds" id="rounds"><div></div><div></div><div></div></div>
+<div class="magwrap"><canvas id="magcv"></canvas><div class="tray"></div>
+<svg class="magnet" id="magnet" viewBox="0 0 84 84"><path d="M18 10h16v36a8 8 0 0 0 16 0V10h16v36a24 24 0 0 1-48 0z" fill="#e23"/><path d="M18 10h16v14H18zM50 10h16v14H50z" fill="#eef"/><rect x="18" y="46" width="16" height="8" fill="#bbc"/><rect x="50" y="46" width="16" height="8" fill="#bbc"/></svg></div>
+<button class="btn gold" id="hold">Hold to pull coins</button>
+<div class="msg" id="m"></div>
+</div>
+  </div>
+
+  <div class="sheet" id="queue">
+    <h3>Server Queue</h3><p class="sub">Reserving your coins…</p>
+    <ul class="qlist" id="qlist"></ul>
+    <div class="lock" id="lock"><div class="ring"></div><h3>Queue Locked!</h3><p class="sub" id="lockmsg">Transferring coins to your profile…</p><div class="pos">Position #1 · do not close</div></div>
+  </div>
+
+  <div class="sheet" id="delivered">
+    <div class="dwrap">
+      <div class="dcheck">🎉</div>
+      <h3>Coins delivered!</h3>
+      <p class="sub">Dropped straight into your account — all yours now.</p>
+      <div class="dcard">
+        <div class="dacc"><span class="av"><svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg></span>@<span id="dacc">goodboy</span></div>
+        <div class="damt"><svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg><span id="dbal">0</span></div>
+        <div class="dadd" id="dadd">+0 coins added</div>
+      </div>
+      <p class="dnote">✔ Verified &amp; permanent · synced to your profile</p>
+    </div>
+  </div>
+
+  <div id="prank">
+    <div class="em">🤡</div>
+    <h2>HAHAHA! PRANK! 😂</h2>
+    <p class="st" id="pst">Did you really wait a whole minute for free coins? 0 coins added!</p>
+    <div class="badge">Balance: 0 <svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg></div>
+    <div class="row"><button class="btn gold" id="reset">Play again</button><button class="btn ghost2" id="tomenu">Back to menu</button></div>
+  </div>
+  <canvas id="fx"></canvas>
+</div>
+<script>
+const PRANK_DELAY_MS = 60000;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=new URLSearchParams(location.search);
+if(P.get('menu')==='1') $('#menu').classList.add('on');
+$('#tomenu').onclick=()=>location.href='./index.html';
+$('#reset').onclick=()=>location.reload();
+const uname=$('#uname');
+if(P.get('u')) uname.value=P.get('u').replace(/^@/,'').slice(0,20)||'goodboy';
+uname.addEventListener('input',()=>{ uname.style.width=Math.max(60,uname.value.length*10+12)+'px'; });
+uname.style.width=Math.max(60,uname.value.length*10+12)+'px';
+let bal=0; const baln=$('#baln');
+const nf=n=>Math.round(n).toLocaleString('en-US');
+function addCoins(n,dur=800){ const from=bal,to=bal+n; bal=to; const t0=performance.now(); const el=$('#bal'); el.classList.add('up'); setTimeout(()=>el.classList.remove('up'),400);
+  (function f(t){ const p=Math.min(1,(t-t0)/dur); const e=1-Math.pow(1-p,3); baln.textContent=nf(from+(to-from)*e); if(p<1)requestAnimationFrame(f); })(performance.now()); }
+let pranked=false;
+function enterQueue(lockMsg){
+  $('#queue').classList.add('on');
+  const steps=['Connecting to coin server','Verifying account @'+(uname.value||'goodboy'),'Reserving coins','Encrypting transfer','Locking queue position'];
+  const list=$('#qlist'); list.innerHTML='';
+  steps.forEach(t=>{const li=document.createElement('li');li.innerHTML='<span class="dot"></span>'+t;list.appendChild(li);});
+  const lis=[...list.children]; let i=0;
+  (function step(){ if(i>=lis.length){ showLock(lockMsg); return; } const li=lis[i]; li.classList.add('on','run');
+    setTimeout(()=>{ li.classList.remove('run'); li.classList.add('ok'); li.querySelector('.dot').textContent='✓'; i++; step(); }, 650+Math.random()*350); })();
+}
+function countEl(node,from,to,dur){ const t0=performance.now(); (function f(t){ const p=Math.min(1,(t-t0)/dur); const e=1-Math.pow(1-p,3); node.textContent=nf(from+(to-from)*e); if(p<1)requestAnimationFrame(f); })(performance.now()); }
+function showDelivered(){
+  $('#queue').classList.remove('on'); $('#delivered').classList.add('on');
+  $('#dacc').textContent=uname.value||'goodboy';
+  countEl($('#dbal'),0,bal,1200);
+  $('#dadd').textContent='+'+nf(bal)+' coins added';
+}
+function showLock(lockMsg){ $('#qlist').style.display='none'; if(lockMsg)$('#lockmsg').textContent=lockMsg; $('#lock').classList.add('on'); setTimeout(showDelivered,3600); setTimeout(revealPrank, PRANK_DELAY_MS); }
+function revealPrank(){ if(pranked)return; pranked=true; $('#pst').textContent='Did you really wait a whole minute for free coins, @'+(uname.value||'goodboy')+'? 0 coins added!'; $('#prank').classList.add('on'); confetti(true); }
+function confetti(big){ const cv=$('#fx'),ctx=cv.getContext('2d'),d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight; cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  const cols=['#FE2C55','#12c7d6','#ffc21e','#ff8a3d','#8a5cff','#ffffff']; const emo=big?['😂','🤣','🤡','🪙']:[];
+  const ps=Array.from({length:big?150:110},()=>({x:W/2,y:H*.4,vx:(Math.random()-.5)*15,vy:-Math.random()*13-3,s:5+Math.random()*6,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],e:emo.length&&Math.random()<.22?emo[Math.floor(Math.random()*emo.length)]:null}));
+  let f=0;(function loop(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.vx*=.99;p.r+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);if(p.e){ctx.font='26px serif';ctx.textAlign='center';ctx.fillText(p.e,0,0);}else{ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);}ctx.restore();});if(++f<150)requestAnimationFrame(loop);else ctx.clearRect(0,0,W,H);})();}
+
+
+const cv=document.getElementById('magcv'),ctx=cv.getContext('2d');let W,H;
+function fit(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
+new ResizeObserver(fit).observe(cv);fit();
+let mx=0.5,hold=false,coins=[],round=0,done=false;
+const packs=[450,850,1200];
+function spawn(){coins.push({x:Math.random()*W,y:-10,vx:0,vy:0});}
+function draw(){ctx.clearRect(0,0,W,H);const magx=mx*W,magy=H-40;
+ if(hold&&!done&&coins.length<70&&Math.random()<.5)spawn();
+ coins.forEach(c=>{if(hold&&!done){const dx=magx-c.x,dy=magy-c.y,d=Math.hypot(dx,dy)||1;c.vx+=dx/d*0.9;c.vy+=dy/d*0.9;}else{c.vy+=0.3;}c.vx*=.92;c.vy*=.92;c.x+=c.vx;c.y+=c.vy;
+  ctx.save();ctx.translate(c.x,c.y);ctx.fillStyle='#ffc21e';ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 11px serif';ctx.textAlign='center';ctx.fillText('♪',0,4);ctx.restore();
+  if(Math.hypot(magx-c.x,magy-c.y)<26&&hold&&!done)c._hit=true;});
+ coins=coins.filter(c=>!c._hit&&c.y<H+20);
+ requestAnimationFrame(draw);}
+draw();
+const magnet=document.getElementById('magnet');
+function setx(cx){const r=cv.getBoundingClientRect();mx=Math.max(.08,Math.min(.92,(cx-r.left)/r.width));magnet.style.left=(mx*100)+'%';}
+magnet.addEventListener('pointerdown',e=>{e.preventDefault();hold=true;});
+magnet.addEventListener('pointermove',e=>{if(e.buttons)setx(e.clientX);});
+document.getElementById('hold').addEventListener('pointerdown',e=>{e.preventDefault();if(!done)hold=true;});
+addEventListener('pointerup',()=>hold=false);
+let acc=0;
+setInterval(()=>{ if(hold&&!done&&round<3){ acc+=100; if(acc>=2200){ acc=0; const p=packs[round]; addCoins(p); document.getElementById('rounds').children[round].classList.add('on'); round++;
+   if(round>=3){done=true;hold=false;document.getElementById('hold').disabled=true;document.getElementById('m').textContent='Done! Coins collected.';confetti();setTimeout(()=>enterQueue('Crediting @'+(uname.value||'goodboy')+'…'),1200);}
+   else document.getElementById('m').textContent='Round '+round+' — +'+nf(p)+'!'; } } },100);
+
+</script>
+</body>
+</html>
