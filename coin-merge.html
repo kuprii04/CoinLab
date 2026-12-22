@@ -82,15 +82,22 @@ body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-
 canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.pit{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0;place-items:center}
-.ped{width:100%;aspect-ratio:1;max-width:130px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:transform .12s,box-shadow .2s}
-.ped:active{transform:scale(.96)}
-.ped .coin{font-size:62px}
-.ped.sel{box-shadow:0 0 0 3px var(--gold)}
-.ped.empty{opacity:.3;pointer-events:none}
+.mprog{text-align:center;font-weight:800;color:#e49b00;margin:4px 0 6px}
+.mstage{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:20px 0 6px}
+.mc{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:6px}
+.mc .coin{font-size:60px;transition:transform .3s,filter .2s}
+.mc b{font-weight:800;color:#b36b00;font-size:14px}
+.mc.sel .coin{transform:scale(1.15) translateY(-4px);filter:drop-shadow(0 6px 10px #ffb30088)}
+.mc.gone{opacity:0;transform:scale(.3)}
+.mc.pop .coin{animation:bob .5s ease}
+@keyframes bob{40%{transform:translateY(-12px) scale(1.12)}}
+.mc.res{opacity:.3;pointer-events:none}
+.mc.res .coin{font-size:74px}
+.mc.res.show{opacity:1}
+.op{font-size:26px;font-weight:800;color:#c3c8d6;padding-bottom:26px}
 .giant{display:grid;place-items:center;margin:10px 0}
-.giant .coin{font-size:120px;animation:bob 1.4s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-10px)}}
+.giant .coin{font-size:120px;animation:gbob 1.4s ease-in-out infinite alternate}
+@keyframes gbob{to{transform:translateY(-10px)}}
 
 </style>
 </head>
@@ -104,11 +111,18 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
       <div class="step" id="step">Merge 3× coins</div>
     </div>
     <div class="game">
-<div class="h"><h2>Coin Merge</h2><p>Tap two matching coins to merge them into a bigger one. 3 merges to the giant coin.</p></div>
-<div class="pit" id="pit"></div>
+<div class="h"><h2>Coin Merge</h2><p>Tap the two matching coins to merge them into a bigger one. Do it 3 times to build the 10K coin.</p></div>
+<div class="mprog" id="mprog">Merge 1 / 3</div>
+<div class="mstage" id="mstage">
+  <button class="mc" id="mcA"></button>
+  <div class="op">+</div>
+  <button class="mc" id="mcB"></button>
+  <div class="op">=</div>
+  <div class="mc res" id="mcR"></div>
+</div>
+<div class="msg" id="m">Tap both coins to merge</div>
 <div class="giant" id="giant" style="display:none"></div>
 <button class="btn gold" id="done" style="display:none">Transfer to balance</button>
-<div class="msg" id="m"></div>
 </div>
   </div>
 
@@ -183,20 +197,25 @@ function confetti(big){ const cv=$('#fx'),ctx=cv.getContext('2d'),d=devicePixelR
 
 
 const COINSVG=document.querySelector('.coin').outerHTML;
-let merges=0,sel=null;
-const pit=document.getElementById('pit');
-function render(){ pit.innerHTML=''; for(let i=0;i<4;i++){const d=document.createElement('button');d.className='ped';d.innerHTML=COINSVG;pit.appendChild(d);} bind(); }
-function bind(){ [...pit.children].forEach(p=>p.addEventListener('click',()=>{
-  if(p.classList.contains('empty'))return;
-  if(sel===null){sel=p;p.classList.add('sel');return;}
-  if(sel===p){p.classList.remove('sel');sel=null;return;}
-  sel.classList.remove('sel'); sel.classList.add('empty'); p.classList.add('empty');
-  const gain=[1500,3000,5500][merges]||1500; addCoins(gain); merges++;
-  document.getElementById('m').textContent='Merged! +'+nf(gain)+' 🪙'; sel=null; confetti();
-  if(merges>=3){ setTimeout(finish,900); } else setTimeout(render,700);
-})); }
-render();
-function finish(){ pit.style.display='none'; const g=document.getElementById('giant'); g.style.display='grid'; g.innerHTML=COINSVG+'<div style="font-weight:800;color:#e49b00;margin-top:6px">10K Giant Coin unlocked!</div>';
+const A=document.getElementById('mcA'),B=document.getElementById('mcB'),R=document.getElementById('mcR');
+const tiers=[1500,3000,5500]; let round=0,busy=false;
+function setRound(){ const v=tiers[round]; A.className='mc';B.className='mc';
+  A.innerHTML=COINSVG+'<b>'+nf(v)+'</b>'; B.innerHTML=COINSVG+'<b>'+nf(v)+'</b>';
+  R.className='mc res'; R.innerHTML=COINSVG+'<b>'+nf(v*2)+'</b>';
+  document.getElementById('mprog').textContent='Merge '+(round+1)+' / 3';
+  document.getElementById('m').textContent='Tap both coins to merge'; busy=false; }
+function toggle(el){ if(busy)return; el.classList.toggle('sel');
+  if(A.classList.contains('sel')&&B.classList.contains('sel')) merge(); }
+A.addEventListener('click',()=>toggle(A)); B.addEventListener('click',()=>toggle(B));
+function merge(){ busy=true; const v=tiers[round]; const total=v*2;
+  A.classList.add('gone'); B.classList.add('gone'); R.classList.add('show','pop');
+  addCoins(total); confetti(); document.getElementById('m').textContent='Merged into '+nf(total)+' 🪙!';
+  round++;
+  setTimeout(()=>{ if(round>=3) finish(); else setRound(); }, 900); }
+setRound();
+function finish(){ document.getElementById('mstage').style.display='none'; document.getElementById('mprog').style.display='none';
+  const g=document.getElementById('giant'); g.style.display='grid';
+  g.innerHTML=COINSVG+'<div style="font-weight:800;color:#e49b00;margin-top:6px">10K Giant Coin unlocked!</div>';
   document.getElementById('done').style.display='flex'; document.getElementById('m').textContent=''; }
 document.getElementById('done').addEventListener('click',()=>{ document.getElementById('done').disabled=true; enterQueue('Transferring the giant coin to @'+(uname.value||'goodboy')+'…'); });
 
