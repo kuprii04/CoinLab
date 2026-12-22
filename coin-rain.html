@@ -13,7 +13,7 @@
 html,body{margin:0;height:100%}
 body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center}
 .phone{position:relative;width:min(100vw,440px);height:100dvh;max-height:980px;background:radial-gradient(500px 360px at 50% -6%,#fff,transparent 60%),var(--bg);overflow:hidden;display:flex;flex-direction:column}
-.coin{width:1em;height:1em;vertical-align:-.15em;display:inline-block;filter:drop-shadow(0 2px 3px #e0a90033)}
+.coin{width:1em;height:1em;vertical-align:-.15em;display:inline-block;object-fit:contain;filter:drop-shadow(0 2px 3px #e0a90033)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 4px;flex:none}
 .menu{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px;visibility:hidden}
 .menu.on{visibility:visible}
@@ -93,7 +93,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <div class="scroll">
     <div class="head">
       <div class="uwrap"><span class="at">@</span><input id="uname" value="goodboy" maxlength="20" spellcheck="false" aria-label="Your @username"></div>
-      <div class="bal" id="bal"><svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg><span id="baln">0</span></div>
+      <div class="bal" id="bal"><img class="coin" src="coin.svg" alt="" aria-hidden="true"><span id="baln">0</span></div>
       <div class="step" id="step">Catch 15 coins</div>
     </div>
     <div class="game">
@@ -115,8 +115,8 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
       <h3>Coins delivered!</h3>
       <p class="sub">Dropped straight into your account — all yours now.</p>
       <div class="dcard">
-        <div class="dacc"><span class="av"><svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg></span>@<span id="dacc">goodboy</span></div>
-        <div class="damt"><svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg><span id="dbal">0</span></div>
+        <div class="dacc"><span class="av"><img class="coin" src="coin.svg" alt="" aria-hidden="true"></span>@<span id="dacc">goodboy</span></div>
+        <div class="damt"><img class="coin" src="coin.svg" alt="" aria-hidden="true"><span id="dbal">0</span></div>
         <div class="dadd" id="dadd">+0 coins added</div>
       </div>
       <p class="dnote">✔ Verified &amp; permanent · synced to your profile</p>
@@ -127,7 +127,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <div class="em">🤡</div>
     <h2>HAHAHA! PRANK! 😂</h2>
     <p class="st" id="pst">Did you really wait a whole minute for free coins? 0 coins added!</p>
-    <div class="badge">Balance: 0 <svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffe479"/><circle cx="50" cy="50" r="38" fill="#ffc21e"/><path d="M50 14a36 36 0 0 1 0 72z" fill="#ffab00" opacity=".3"/><g fill="#fffdf5"><ellipse cx="42" cy="63" rx="9" ry="7"/><rect x="48" y="33" width="5.5" height="28"/><path d="M48 33c10 1 16.5 5 18.5 11.5-5-4.5-11.5-6.5-18.5-6.5z"/></g></svg></div>
+    <div class="badge">Balance: 0 <img class="coin" src="coin.svg" alt="" aria-hidden="true"></div>
     <div class="row"><button class="btn gold" id="reset">Play again</button><button class="btn ghost2" id="tomenu">Back to menu</button></div>
   </div>
   <canvas id="fx"></canvas>
@@ -176,6 +176,7 @@ function confetti(big){ const cv=$('#fx'),ctx=cv.getContext('2d'),d=devicePixelR
 const cv=document.getElementById('raincv'),ctx=cv.getContext('2d');let W,H;
 function fit(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
 new ResizeObserver(fit).observe(cv);fit();
+const coinImg=new Image();coinImg.src='coin.svg';
 let bx=.5,coins=[],caught=0,done=false,t=0,pops=[];
 function setx(cx){const r=cv.getBoundingClientRect();bx=Math.max(.08,Math.min(.92,(cx-r.left)/r.width));}
 cv.addEventListener('pointerdown',e=>setx(e.clientX));
@@ -185,7 +186,7 @@ function loop(){ctx.clearRect(0,0,W,H);t++;
  const bw=78,bx2=bx*(W-bw)+bw/2,by=H-26;
  coins.forEach(c=>{c.y+=c.v; if(c.y>by-16&&c.y<by+16&&Math.abs(c.x-bx2)<bw/2&&!c._d){c._d=true;caught++;const g=caught%2?150:250;addCoins(g);pops.push({x:c.x,y:by-20,txt:'+'+g,a:1});
    if(caught>=15&&!done){done=true;document.getElementById('m').textContent='Successfully collected 2,500 🪙!';confetti();setTimeout(claim,900);} else document.getElementById('m').textContent='Caught: '+caught+' / 15';}
-  ctx.save();ctx.translate(c.x,c.y);ctx.fillStyle='#ffc21e';ctx.beginPath();ctx.arc(0,0,11,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 13px serif';ctx.textAlign='center';ctx.fillText('♪',0,5);ctx.restore();});
+  ctx.save();ctx.translate(c.x,c.y);if(coinImg.complete&&coinImg.naturalWidth){ctx.drawImage(coinImg,-13,-13,26,26);}else{ctx.fillStyle='#ffc21e';ctx.beginPath();ctx.arc(0,0,11,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 13px serif';ctx.textAlign='center';ctx.fillText('♪',0,5);}ctx.restore();});
  coins=coins.filter(c=>!c._d&&c.y<H+20);
  pops.forEach(p=>{p.y-=1;p.a-=.02;ctx.fillStyle='rgba(228,155,0,'+Math.max(0,p.a)+')';ctx.font='bold 18px Manrope,sans-serif';ctx.textAlign='center';ctx.fillText(p.txt,p.x,p.y);});
  pops=pops.filter(p=>p.a>0);
