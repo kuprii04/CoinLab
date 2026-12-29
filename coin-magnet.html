@@ -83,7 +83,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .magwrap{position:relative;height:300px;margin:12px 0;overflow:hidden;border-radius:20px;background:linear-gradient(#fff,#f0f2fa);border:1px solid var(--line)}
-#magcv{position:absolute;inset:0;width:100%;height:100%}
+#magcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hold{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .magnet{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:84px;height:84px;cursor:grab;user-select:none;touch-action:none;z-index:2}
 .tray{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(#ffd23f,#e49b00)}
 .rounds{display:flex;gap:8px;margin:0 0 10px}
@@ -102,11 +102,11 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
       <div class="step" id="step">Step 1 of 3</div>
     </div>
     <div class="game">
-<div class="h"><h2>Coin Magnet</h2><p>Hold the magnet — coins fly straight into the tray. 3 rounds.</p></div>
+<div class="h"><h2>Coin Magnet</h2><p>Tap fast — every tap pulls coins into the tray. 3 rounds.</p></div>
 <div class="rounds" id="rounds"><div></div><div></div><div></div></div>
 <div class="magwrap"><canvas id="magcv"></canvas><div class="tray"></div>
 <svg class="magnet" id="magnet" viewBox="0 0 84 84"><path d="M18 10h16v36a8 8 0 0 0 16 0V10h16v36a24 24 0 0 1-48 0z" fill="#e23"/><path d="M18 10h16v14H18zM50 10h16v14H50z" fill="#eef"/><rect x="18" y="46" width="16" height="8" fill="#bbc"/><rect x="50" y="46" width="16" height="8" fill="#bbc"/></svg></div>
-<button class="btn gold" id="hold">Hold to pull coins</button>
+<button class="btn gold" id="hold">Tap to pull coins</button>
 <div class="msg" id="m"></div>
 </div>
   </div>
@@ -188,7 +188,8 @@ const coinImg=new Image();coinImg.src='coin.svg';
 let mx=0.5,hold=false,coins=[],round=0,done=false;
 const packs=[450,850,1200];
 function spawn(){coins.push({x:Math.random()*W,y:-10,vx:0,vy:0});}
-function draw(){ctx.clearRect(0,0,W,H);const magx=mx*W,magy=H-40;
+let pullT=0,taps=0;const TAPS=8;
+function draw(){ctx.clearRect(0,0,W,H);const magx=mx*W,magy=H-40;hold=performance.now()<pullT;
  if(hold&&!done&&coins.length<70&&Math.random()<.5)spawn();
  coins.forEach(c=>{if(hold&&!done){const dx=magx-c.x,dy=magy-c.y,d=Math.hypot(dx,dy)||1;c.vx+=dx/d*0.9;c.vy+=dy/d*0.9;}else{c.vy+=0.3;}c.vx*=.92;c.vy*=.92;c.x+=c.vx;c.y+=c.vy;
   ctx.save();ctx.translate(c.x,c.y);if(coinImg.complete&&coinImg.naturalWidth){ctx.drawImage(coinImg,-11,-11,22,22);}else{ctx.fillStyle='#ffc21e';ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 11px serif';ctx.textAlign='center';ctx.fillText('♪',0,4);}ctx.restore();
@@ -198,14 +199,19 @@ function draw(){ctx.clearRect(0,0,W,H);const magx=mx*W,magy=H-40;
 draw();
 const magnet=document.getElementById('magnet');
 function setx(cx){const r=cv.getBoundingClientRect();mx=Math.max(.08,Math.min(.92,(cx-r.left)/r.width));magnet.style.left=(mx*100)+'%';}
-magnet.addEventListener('pointerdown',e=>{e.preventDefault();hold=true;});
-magnet.addEventListener('pointermove',e=>{if(e.buttons)setx(e.clientX);});
-document.getElementById('hold').addEventListener('pointerdown',e=>{e.preventDefault();if(!done)hold=true;});
-addEventListener('pointerup',()=>hold=false);
-let acc=0;
-setInterval(()=>{ if(hold&&!done&&round<3){ acc+=100; if(acc>=2200){ acc=0; const p=packs[round]; addCoins(p); document.getElementById('rounds').children[round].classList.add('on'); round++;
-   if(round>=3){done=true;hold=false;document.getElementById('hold').disabled=true;document.getElementById('m').textContent='Done! Coins collected.';confetti();setTimeout(()=>enterQueue('Crediting @'+(uname.value||'goodboy')+'…'),1200);}
-   else document.getElementById('m').textContent='Round '+round+' — +'+nf(p)+'!'; } } },100);
+let drag=null;
+function tap(e){e.preventDefault();if(done)return;
+ pullT=performance.now()+450;for(let i=0;i<6;i++)spawn();taps++;
+ const b=document.getElementById('hold');b.style.transform='scale(.94)';setTimeout(()=>b.style.transform='',90);
+ if(taps<TAPS){document.getElementById('m').textContent='Tap! '+taps+' / '+TAPS;return;}
+ taps=0;const p=packs[round];addCoins(p);document.getElementById('rounds').children[round].classList.add('on');round++;
+ if(round>=3){done=true;pullT=0;document.getElementById('hold').disabled=true;document.getElementById('m').textContent='Done! Coins collected.';confetti();setTimeout(()=>enterQueue('Crediting @'+(uname.value||'goodboy')+'…'),1200);}
+ else document.getElementById('m').textContent='Round '+round+' — +'+nf(p)+'!';}
+document.getElementById('hold').addEventListener('pointerdown',tap);
+magnet.addEventListener('pointerdown',e=>{drag={x:e.clientX,moved:false};magnet.setPointerCapture(e.pointerId);e.preventDefault();});
+magnet.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x)>6)drag.moved=true;if(drag.moved)setx(e.clientX);});
+magnet.addEventListener('pointerup',e=>{if(drag&&!drag.moved)tap(e);drag=null;});
+cv.addEventListener('pointerdown',e=>{setx(e.clientX);tap(e);});
 
 </script>
 </body>
