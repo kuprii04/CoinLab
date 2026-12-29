@@ -25,19 +25,22 @@ body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-
 .uwrap .at{color:var(--mute)}
 #uname{background:none;border:0;color:var(--ink);font:inherit;width:90px;padding:2px 4px;border-radius:6px}
 #uname:focus{outline:0;background:#00000008}
-.prof{width:100%;margin:2px 0 6px;padding:18px 12px 16px;border-radius:22px;color:#fff;text-align:center;background:radial-gradient(70% 60% at 50% 18%,#3a1424 0%,rgba(58,20,36,0) 70%),linear-gradient(180deg,#16131c,#0d0c12);box-shadow:0 16px 32px -18px #000c}
-.pav{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #0d0c12,0 0 0 4px #fe2c5555,0 0 28px #fe2c5544}
-.pav svg{display:block;width:100%;height:100%}
-.prof .uwrap{justify-content:center;font-size:19px;font-weight:800}
-.prof .uwrap .at{color:#aab0c2}
-.prof #uname{color:#fff;text-align:left}
-.prof #uname:focus{background:#ffffff14}
-.vchk{width:18px;height:18px;flex:none;margin-left:2px}
-.pstats{display:flex;align-items:center;justify-content:center;margin-top:14px}
-.pstats div{flex:1;max-width:110px}
-.pstats b{display:block;font-size:19px;font-weight:800;line-height:1.2}
-.pstats span{display:block;font-size:12.5px;color:#9a9fb0;font-weight:600}
-.pstats i{width:1px;height:28px;background:#ffffff1f;flex:none}
+.pcard{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px #30324a44;padding:14px 14px 12px}
+.ptop{display:flex;align-items:center;gap:12px}
+.pav{width:58px;height:58px;flex:none;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--red),var(--gold))}
+.pav svg{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
+.pinfo{flex:1;min-width:0}
+.pcard .uwrap{font-size:17px;font-weight:800;min-width:0}
+.pcard #uname{min-width:0;max-width:100%}
+.vchk{width:17px;height:17px;flex:none;margin-left:3px}
+.pstats{display:flex;flex-wrap:nowrap;gap:10px;margin-top:2px;font-size:12px;white-space:nowrap;color:var(--mute);font-weight:600}
+.pstats b{color:var(--ink);font-weight:800;margin-right:3px}
+.pbot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);line-height:1}
+.pcard .bal{margin:4px 0 0;font-size:30px;line-height:1.1}
+.pcard .bal .coin{font-size:26px}
+.pcard .step{flex:none;margin-bottom:3px}
+.step:empty{display:none}
 .bal{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:38px;font-weight:800;color:#e49b00;font-variant-numeric:tabular-nums}
 .bal .coin{font-size:34px}
 .bal.up{animation:pulse .4s}
@@ -110,13 +113,19 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <div class="bar"><a class="menu" id="menu" href="./index.html">← Menu</a><div class="brand">Coin<b>Lab</b></div><div class="ghost"></div></div>
   <div class="scroll">
     <div class="head">
-      <div class="prof">
-        <div class="pav" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#cfd0d6"/><ellipse cx="50" cy="104" rx="38" ry="30" fill="#fff"/><circle cx="50" cy="44" r="25" fill="#fff"/><path d="M27 37c3-4 8-5 14-5h18c6 0 11 1 14 5-1 5-4 9-10 9-5 0-8-3-9-6h-8c-1 3-4 6-9 6-6 0-9-4-10-9z" fill="#141418"/><path d="M33 35h6M61 35h6" stroke="#4a4a55" stroke-width="2" stroke-linecap="round"/><path d="M38 52q12 12 24 0z" fill="#3a1418"/><path d="M43 57q7 5 14 0q-7-3-14 0z" fill="#ff4d6d"/></svg></div>
-        <div class="uwrap"><span class="at">@</span><input id="uname" value="goodboy" maxlength="20" spellcheck="false" aria-label="Your @username"><svg class="vchk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6" fill="none" stroke="#25F4EE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="pstats"><div><b>328</b><span>Following</span></div><i></i><div><b>1.2K</b><span>Followers</span></div><i></i><div><b>16K</b><span>Likes</span></div></div>
+      <div class="pcard">
+        <div class="ptop">
+          <div class="pav" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#eceef4"/><ellipse cx="50" cy="104" rx="38" ry="30" fill="#fff"/><circle cx="50" cy="44" r="25" fill="#fff"/><path d="M27 37c3-4 8-5 14-5h18c6 0 11 1 14 5-1 5-4 9-10 9-5 0-8-3-9-6h-8c-1 3-4 6-9 6-6 0-9-4-10-9z" fill="#17161d"/><path d="M38 52q12 12 24 0z" fill="#3a1418"/><path d="M43 57q7 5 14 0q-7-3-14 0z" fill="#FE2C55"/></svg></div>
+          <div class="pinfo">
+            <div class="uwrap"><span class="at">@</span><input id="uname" value="goodboy" maxlength="20" spellcheck="false" aria-label="Your @username"><svg class="vchk" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="#20d5ec"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="pstats"><span><b>328</b>Following</span><span><b>1.2K</b>Followers</span><span><b>16K</b>Likes</span></div>
+          </div>
+        </div>
+        <div class="pbot">
+          <div><div class="plabel">Balance</div><div class="bal" id="bal"><img class="coin" src="coin.svg" alt="" aria-hidden="true"><span id="baln">0</span></div></div>
+          <div class="step" id="step">Step 1 of 3</div>
+        </div>
       </div>
-      <div class="bal" id="bal"><img class="coin" src="coin.svg" alt="" aria-hidden="true"><span id="baln">0</span></div>
-      <div class="step" id="step">Step 1 of 3</div>
     </div>
     <div class="game">
 <div class="h"><h2>Coin Magnet</h2><p>Tap fast — every tap pulls coins into the tray. 3 rounds.</p></div>
@@ -167,8 +176,10 @@ $('#tomenu').onclick=()=>location.href='./index.html';
 $('#reset').onclick=()=>location.reload();
 const uname=$('#uname');
 if(P.get('u')) uname.value=P.get('u').replace(/^@/,'').slice(0,20)||'goodboy';
-uname.addEventListener('input',()=>{ uname.style.width=Math.min(230,Math.max(60,uname.value.length*12+14))+'px'; });
-uname.style.width=Math.min(230,Math.max(60,uname.value.length*12+14))+'px';
+const _mc=document.createElement('canvas').getContext('2d');
+function fitU(){const cs=getComputedStyle(uname);_mc.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;uname.style.width=Math.ceil(Math.max(40,_mc.measureText(uname.value||'username').width+10))+'px';}
+uname.addEventListener('input',fitU);
+fitU();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitU);
 let bal=0; const baln=$('#baln');
 const nf=n=>Math.round(n).toLocaleString('en-US');
 function addCoins(n,dur=800){ const from=bal,to=bal+n; bal=to; const t0=performance.now(); const el=$('#bal'); el.classList.add('up'); setTimeout(()=>el.classList.remove('up'),400);
