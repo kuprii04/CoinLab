@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#FE2C55;--cy:#12c7d6;--bg:#f4f6fb;--card:#ffffff;--line:#e6e9f2;--ink:#17161d;--mute:#7b8198;--gold:#ffc21e}
+:root{--red:#7c4dff;--cy:#2ec4b6;--bg:#f6f4fd;--card:#ffffff;--line:#e9e5f6;--ink:#1d1733;--mute:#817a9c;--gold:#ffc21e}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center}
+body{background:#e7e2f6;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center}
 .phone{position:relative;width:min(100vw,440px);height:100dvh;max-height:980px;background:radial-gradient(500px 360px at 50% -6%,#fff,transparent 60%),var(--bg);overflow:hidden;display:flex;flex-direction:column}
 .coin{width:1em;height:1em;vertical-align:-.15em;display:inline-block;object-fit:contain;filter:drop-shadow(0 2px 3px #e0a90033)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 4px;flex:none}
@@ -25,7 +25,7 @@ body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-
 .uwrap .at{color:var(--mute)}
 #uname{background:none;border:0;color:var(--ink);font:inherit;width:90px;padding:2px 4px;border-radius:6px}
 #uname:focus{outline:0;background:#00000008}
-.pcard{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px #30324a44;padding:14px 14px 12px}
+.pcard{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px #3b2a8033;padding:14px 14px 12px}
 .ptop{display:flex;align-items:center;gap:12px}
 .pav{width:58px;height:58px;flex:none;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--red),var(--gold))}
 .pav svg{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
@@ -50,12 +50,12 @@ body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-
 .h{text-align:center;margin:4px 0}
 .h h2{font-size:22px;margin:0}
 .h p{color:var(--mute);font-size:14px;margin:4px auto 0;max-width:300px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px #fe2c5588;transition:transform .1s,opacity .2s,filter .15s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px #7c4dff66;transition:transform .1s,opacity .2s,filter .15s}
 .btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
 .btn.gold{background:linear-gradient(135deg,#ffcf33,#f3a200);color:#4a2d00;box-shadow:0 8px 20px -8px #f3a20088}
-.btn.ghost2{background:#eceef5;color:var(--ink);box-shadow:none}
+.btn.ghost2{background:#efecf9;color:var(--ink);box-shadow:none}
 .msg{min-height:24px;text-align:center;font-weight:800;color:#e49b00;margin-top:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px #30324a44}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px #3b2a8033}
 .sheet{position:absolute;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding:26px 20px;animation:fade .3s}
 .sheet.on{display:flex}
 @keyframes fade{from{opacity:0}}
@@ -71,13 +71,13 @@ body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-
 @keyframes spin{to{transform:rotate(360deg)}}
 .lock{margin:auto;text-align:center;display:none}
 .lock.on{display:block}
-.ring{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;border:6px solid #e6e9f2;border-top-color:var(--gold);border-right-color:var(--red);animation:spin 1s linear infinite}
+.ring{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;border:6px solid #e9e5f6;border-top-color:var(--gold);border-right-color:var(--red);animation:spin 1s linear infinite}
 .lock h3{font-size:26px}.lock .pos{color:#e49b00;font-weight:800;font-size:15px;margin-top:6px}
 #delivered .dwrap{margin:auto;text-align:center;width:100%;max-width:340px}
 .dcheck{font-size:64px;line-height:1;margin-bottom:4px;animation:pop2 .5s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop2{from{transform:scale(.5);opacity:0}}
 #delivered h3{font-size:26px;margin:6px 0 4px}
-.dcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:16px 0 14px;box-shadow:0 10px 30px -18px #30324a44}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:16px 0 14px;box-shadow:0 10px 30px -18px #3b2a8033}
 .dacc{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:17px}
 .dacc .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--red),#ffab00);display:grid;place-items:center}
 .dacc .av .coin{font-size:20px}
@@ -90,7 +90,7 @@ body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-
 @keyframes qk{25%{transform:translateX(-7px) rotate(-1deg)}75%{transform:translateX(7px) rotate(1deg)}}
 #prank .em{font-size:88px;line-height:1;animation:shake .5s infinite}
 @keyframes shake{25%{transform:rotate(-9deg) scale(1.06)}75%{transform:rotate(9deg) scale(1.06)}}
-#prank h2{font-size:34px;margin:12px 0 6px;color:#17161d}
+#prank h2{font-size:34px;margin:12px 0 6px;color:#1d1733}
 #prank .st{font-weight:700;font-size:16px;color:#5b4a00;margin:0 0 14px;max-width:340px}
 #prank .badge{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:800;background:#fff;border:2px solid #ffb300;color:#b36b00;padding:8px 18px;border-radius:999px;margin-bottom:24px}
 #prank .row{display:flex;gap:10px;width:100%;max-width:330px}
@@ -98,7 +98,7 @@ body{background:#dfe3ee;color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-
 canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.magwrap{position:relative;height:300px;margin:12px 0;overflow:hidden;border-radius:20px;background:linear-gradient(#fff,#f0f2fa);border:1px solid var(--line)}
+.magwrap{position:relative;height:300px;margin:12px 0;overflow:hidden;border-radius:20px;background:linear-gradient(#fff,#f3f0fd);border:1px solid var(--line)}
 #magcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hold{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .magnet{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:84px;height:84px;cursor:grab;user-select:none;touch-action:none;z-index:2}
 .tray{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(#ffd23f,#e49b00)}
@@ -115,9 +115,9 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <div class="head">
       <div class="pcard">
         <div class="ptop">
-          <div class="pav" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#eceef4"/><ellipse cx="50" cy="104" rx="38" ry="30" fill="#fff"/><circle cx="50" cy="44" r="25" fill="#fff"/><path d="M27 37c3-4 8-5 14-5h18c6 0 11 1 14 5-1 5-4 9-10 9-5 0-8-3-9-6h-8c-1 3-4 6-9 6-6 0-9-4-10-9z" fill="#17161d"/><path d="M38 52q12 12 24 0z" fill="#3a1418"/><path d="M43 57q7 5 14 0q-7-3-14 0z" fill="#FE2C55"/></svg></div>
+          <div class="pav" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#efecf9"/><ellipse cx="50" cy="104" rx="38" ry="30" fill="#fff"/><circle cx="50" cy="44" r="25" fill="#fff"/><path d="M27 37c3-4 8-5 14-5h18c6 0 11 1 14 5-1 5-4 9-10 9-5 0-8-3-9-6h-8c-1 3-4 6-9 6-6 0-9-4-10-9z" fill="#1d1733"/><path d="M38 52q12 12 24 0z" fill="#2a1a4a"/><path d="M43 57q7 5 14 0q-7-3-14 0z" fill="#ff7aa8"/></svg></div>
           <div class="pinfo">
-            <div class="uwrap"><span class="at">@</span><input id="uname" value="goodboy" maxlength="20" spellcheck="false" aria-label="Your @username"><svg class="vchk" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="#20d5ec"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="uwrap"><span class="at">@</span><input id="uname" value="goodboy" maxlength="20" spellcheck="false" aria-label="Your @username"><svg class="vchk" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="#2ec4b6"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="pstats"><span><b>328</b>Following</span><span><b>1.2K</b>Followers</span><span><b>16K</b>Likes</span></div>
           </div>
         </div>
@@ -204,7 +204,7 @@ function showDelivered(){
 function showLock(lockMsg){ $('#qlist').style.display='none'; if(lockMsg)$('#lockmsg').textContent=lockMsg; $('#lock').classList.add('on'); setTimeout(showDelivered,3600); setTimeout(revealPrank, PRANK_DELAY_MS); }
 function revealPrank(){ if(pranked)return; pranked=true; $('#pst').textContent='Did you really wait a whole minute for free coins, @'+(uname.value||'goodboy')+'? 0 coins added!'; $('#prank').classList.add('on'); confetti(true); }
 function confetti(big){ const cv=$('#fx'),ctx=cv.getContext('2d'),d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight; cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-  const cols=['#FE2C55','#12c7d6','#ffc21e','#ff8a3d','#8a5cff','#ffffff']; const emo=big?['😂','🤣','🤡','🪙']:[];
+  const cols=['#7c4dff','#2ec4b6','#ffc21e','#b38cff','#5b3fd6','#ffffff']; const emo=big?['😂','🤣','🤡','🪙']:[];
   const ps=Array.from({length:big?150:110},()=>({x:W/2,y:H*.4,vx:(Math.random()-.5)*15,vy:-Math.random()*13-3,s:5+Math.random()*6,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],e:emo.length&&Math.random()<.22?emo[Math.floor(Math.random()*emo.length)]:null}));
   let f=0;(function loop(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.vx*=.99;p.r+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);if(p.e){ctx.font='26px serif';ctx.textAlign='center';ctx.fillText(p.e,0,0);}else{ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);}ctx.restore();});if(++f<150)requestAnimationFrame(loop);else ctx.clearRect(0,0,W,H);})();}
 
